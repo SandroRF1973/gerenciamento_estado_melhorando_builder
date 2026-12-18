@@ -15,11 +15,13 @@ class ObservableStateBuilder<T> extends StatefulWidget {
 class _ObservableStateBuilderState<T> extends State<ObservableStateBuilder<T>> {
   @override
   initState() {
+    widget.stateObservable.addListener(callback);
     super.initState();
   }
 
   @override
   dispose() {
+    widget.stateObservable.removeListener(callback);
     super.dispose();
   }
 
