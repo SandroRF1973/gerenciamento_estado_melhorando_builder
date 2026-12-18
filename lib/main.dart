@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:gerenciamento_estado_melhorando_builder/builders/observable_state_builder.dart';
+import 'package:gerenciamento_estado_melhorando_builder/controllers/state_observable.dart';
 
 void main() {
   runApp(const MyApp());
@@ -26,13 +28,22 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  final observableCounter = StateObservable(0);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Gerenciamento de estado')),
       body: Center(
-        child: Column(mainAxisAlignment: .center, children: [
-            
+        child: Column(
+          mainAxisAlignment: .center,
+          children: [
+            ObservableStateBuilder(
+              stateObservable: observableCounter,
+              builder: (context, state, child) {
+                return Text('Valor do counterState: $state');
+              },
+            ),
           ],
         ),
       ),
