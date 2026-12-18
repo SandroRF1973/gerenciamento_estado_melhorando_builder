@@ -33,6 +33,13 @@ class _ObservableStateBuilderState<T> extends State<ObservableStateBuilder<T>> {
     setState(() {});
   }
 
+  bool shouldRebuild() {
+    if (widget.buildWhen != null) {
+      return widget.buildWhen!(state, widget.stateObservable.state);
+    }
+    return true;
+  }
+
   @override
   Widget build(BuildContext context) {
     return widget.builder(context, state, widget.child);

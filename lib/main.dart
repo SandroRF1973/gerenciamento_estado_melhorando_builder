@@ -40,6 +40,7 @@ class _MyHomePageState extends State<MyHomePage> {
           children: [
             ObservableStateBuilder(
               stateObservable: observableCounter,
+              buildWhen: (oldState, newState) => newState % 2 == 0,
               builder: (context, state, child) {
                 return Text('Valor do counterState: $state');
               },
