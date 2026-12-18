@@ -1,4 +1,5 @@
 import 'package:gerenciamento_estado_melhorando_builder/contracts/observable_state.dart';
+import 'package:gerenciamento_estado_melhorando_builder/controllers/change_state.dart';
 
 class StateObservable<T> extends ChangeState implements ObservableState {
   T _state;

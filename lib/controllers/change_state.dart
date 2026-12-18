@@ -1,3 +1,5 @@
+import 'package:gerenciamento_estado_melhorando_builder/contracts/observable.dart';
+
 class ChangeState implements Observable {
   final List<void Function()> _callbacks = [];
 
