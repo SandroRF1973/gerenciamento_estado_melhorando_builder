@@ -9,10 +9,24 @@ class ObservableStateBuilder<T> extends StatefulWidget {
   const ObservableStateBuilder({super.key, required this.stateObservable, required this.builder, this.child});
 
   @override
-  State<ObservableStateBuilder> createState() => _ObservableStateBuilderState();
+  State<ObservableStateBuilder<T>> createState() => _ObservableStateBuilderState<T>();
 }
 
-class _ObservableStateBuilderState extends State<ObservableStateBuilder> {
+class _ObservableStateBuilderState<T> extends State<ObservableStateBuilder<T>> {
+  @override
+  initState() {
+    super.initState();
+  }
+
+  @override
+  dispose() {
+    super.dispose();
+  }
+
+  void callback() {
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return widget.builder(context, widget.stateObservable.state, widget.child);
