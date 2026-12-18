@@ -44,6 +44,12 @@ class _MyHomePageState extends State<MyHomePage> {
                 return Text('Valor do counterState: $state');
               },
             ),
+            ElevatedButton(
+              onPressed: () {
+                observableCounter.state++;
+              },
+              child: const Text('Incrementar'),
+            ),
           ],
         ),
       ),
