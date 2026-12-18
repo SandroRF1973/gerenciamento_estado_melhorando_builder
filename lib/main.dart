@@ -40,7 +40,13 @@ class _MyHomePageState extends State<MyHomePage> {
           children: [
             ObservableStateBuilder(
               stateObservable: observableCounter,
-              buildWhen: (oldState, newState) => newState % 2 == 0,
+              listener: (context, state) {
+                ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Valor do counter: $state')));
+              },
+              buildWhen: (oldState, newState) {
+                return newState % 2 == 0;
+              },
               builder: (context, state, child) {
                 return Text('Valor do counterState: $state');
               },
